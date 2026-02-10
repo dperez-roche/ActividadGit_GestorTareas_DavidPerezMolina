@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ejercicios JavaScript</title>
+</head>
+<body>
+
+<h3>Positivo o Negativo</h3>
+<input type="text" id="num1">
+<button onclick="ej1()">Comprobar</button>
+<p id="res1"></p>
+
+<h3>Tabla de multiplicar</h3>
+<input type="text" id="num2">
+<button onclick="ej2()">Mostrar tabla</button>
+<div id="res2"></div>
+
+<h3>Lista de nombres</h3>
+<input type="text" id="nombre">
+<button onclick="ej3()">Anadir</button>
+<ul id="lista"></ul>
+
+<h3>Array</h3>
+<button onclick="ej4()">Mostrar array</button>
+<div id="res4"></div>
+
+<h3>Color aleatorio</h3>
+<button id="boton" onclick="ej5()">Cambiar color</button>
+
+<script>
+function ej1(){
+let n=document.getElementById("num1").value
+if(n>0){
+document.getElementById("res1").innerHTML="El numero es positivo"
+}else if(n<0){
+document.getElementById("res1").innerHTML="El numero es negativo"
+}else{
+document.getElementById("res1").innerHTML="El numero es cero"
+}
+}
+
+function ej2(){
+let n=document.getElementById("num2").value
+let r=""
+for(let i=1;i<=10;i++){
+r+=n+" x "+i+" = "+(n*i)+"<br>"
+}
+document.getElementById("res2").innerHTML=r
+}
+
+function ej3(){
+let n=document.getElementById("nombre").value
+document.getElementById("lista").innerHTML+="<li>"+n+"</li>"
+document.getElementById("nombre").value=""
+}
+
+function ej4(){
+let nombres=["Miriam","Jose","Marga","Maria"]
+let r=""
+for(let i=0;i<nombres.length;i++){
+r+=nombres[i]+"<br>"
+}
+document.getElementById("res4").innerHTML=r
+}
+
+function ej5(){
+let color="#"+Math.floor(Math.random()*16777215).toString(16)
+document.getElementById("boton").style.backgroundColor=color
+}
+</script>
+
+</body>
+</html>
