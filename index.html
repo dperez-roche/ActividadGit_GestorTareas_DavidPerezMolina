@@ -44,7 +44,7 @@
 /* Colores ajustados según la actividad */
     #btnAdd { background-color: #2e7d32; color: white; } /* verde */
     #btnDel { background-color: #c62828; color: white; } /* rojo */
-    #btnEdit { background-color: #888; color: white; } /* gris (aún no implementado) */
+    #btnEdit { background-color: #1565c0; color: white; } /* azul */
 
     ul {
       list-style: none;
@@ -194,7 +194,37 @@
 
     // Rama "editar"
     function editSelected() {
-      setStatus("TODO: Implementa editSelected()", "danger");
+      if (selectedId === null) {
+        setStatus("Selecciona una tarea antes de editar.", "danger");
+        return;
+      }
+
+      const task = tasks.find(t => t.id === selectedId);
+      
+      if (!task) {
+        setStatus("No se encontró la tarea seleccionada.", "danger");
+        selectedId = null;
+        render();
+        return;
+      }
+
+      const newText = prompt("Editar tarea:", task.text);
+
+      if (newText === null) {
+        setStatus("Edición cancelada.", "muted");
+        return;
+      }
+
+      const trimmedText = newText.trim();
+
+      if (!trimmedText) {
+        setStatus("El texto de la tarea no puede estar vacío.", "danger");
+        return;
+      }
+
+      task.text = trimmedText;
+      setStatus(`Tarea editada (ID ${selectedId}).`, "ok");
+      render();
     }
 
     // =========================
